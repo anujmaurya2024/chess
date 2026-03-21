@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Chess</title>
+    <!-- Google Fonts for typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Game Area -->
+        <main class="game-area">
+            <div class="board-wrapper">
+                <div id="board" class="board"></div>
+                <!-- Coordinates SVG overlay or CSS content later -->
+                <div class="coordinates align-left">
+                    <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+                </div>
+                <div class="coordinates align-bottom">
+                    <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+                </div>
+                <div id="promotion-dialog" class="promotion-dialog hidden">
+                    <h3>Promote Pawn</h3>
+                    <div class="promo-pieces">
+                        <img src="" data-piece="q" alt="Queen" id="promo-q">
+                        <img src="" data-piece="r" alt="Rook" id="promo-r">
+                        <img src="" data-piece="b" alt="Bishop" id="promo-b">
+                        <img src="" data-piece="n" alt="Knight" id="promo-n">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Glassmorphic Information Panel -->
+            <aside class="info-panel glass-panel">
+                <header class="panel-header">
+                    <h1>Chess<span class="highlight">Grand</span></h1>
+                </header>
+                
+                <div class="timers-container">
+                    <div class="timer active" id="timer-white">White: 10:00</div>
+                    <div class="timer" id="timer-black">Black: 10:00</div>
+                </div>
+
+                <div class="status-container">
+                    <h2>Game Status</h2>
+                    <div id="status" class="status-indicator">White to move</div>
+                </div>
+
+                <div class="captured-container">
+                    <h3>Captured Pieces</h3>
+                    <div id="captured-black" class="captured-pieces"></div>
+                    <div id="captured-white" class="captured-pieces"></div>
+                </div>
+
+                <div class="history-container">
+                    <h3>Move History</h3>
+                    <div class="history-table-wrapper">
+                        <table id="move-history">
+                            <thead>
+                                <tr>
+                                    <th>Turn</th>
+                                    <th>White</th>
+                                    <th>Black</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Moves will be inserted here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="controls-container">
+                    <button id="reset-btn" class="btn primary-btn">New Game</button>
+                    <button id="flip-btn" class="btn secondary-btn">Flip Board</button>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Chess.js library for game logic -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
